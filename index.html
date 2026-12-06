@@ -74,15 +74,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="Your email address">
         <button type="submit">Join the waitlist</button>
       </div>
-      <fieldset class="wl-int">
-        <legend>I'm most interested in (optional)</legend>
-        <label><input type="checkbox" name="interest" value="modules"> Individual modules</label>
-        <label><input type="checkbox" name="interest" value="certificate"> Full certificate</label>
-        <label><input type="checkbox" name="interest" value="coach"> Coaching credential</label>
-        <label><input type="checkbox" name="interest" value="clinician"> Clinician credential</label>
-      </fieldset>
       <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
-      <span class="note">Join to hear when enrollment opens. We will only email you about the academy.</span>
+      <span class="note">You'll finish signing up on Substack. Academy updates come through the Robert Lufkin MD newsletter.</span>
     </form>
   </div>
 </section>
@@ -104,7 +97,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 document.getElementById('waitlist').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,m=document.getElementById('wl-msg'),em=f.email.value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Please enter a valid email address.';f.email.focus();return;}
-  m.textContent='Thanks. You\u2019re on the list, and we\u2019ll email you when enrollment opens.';f.reset();
+  m.textContent='Taking you to Substack to confirm\u2026';
+  window.open('https://robertlufkinmd.substack.com/subscribe?utm_source=longevityevidenceacademy&utm_campaign=waitlist&email='+encodeURIComponent(em),'_blank','noopener');
+  setTimeout(function(){m.textContent='Almost done. Confirm your sign-up in the Substack tab that opened.';},800);
 });
 </script>
 </body>
