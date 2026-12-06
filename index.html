@@ -49,6 +49,17 @@ h1 em{font-style:italic;color:var(--gold-l)}
 .wl-int input{accent-color:var(--gold-l);width:16px;height:16px}
 .wl-msg{min-height:1.4em;margin-top:12px;font-size:14px;color:var(--gold-l)}
 @media (max-width:480px){.wl-row{flex-direction:column}}
+.brk{background:#ebe4d4;padding:clamp(56px,9vw,96px) 0}
+.brk-in{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
+.eyebrow.dk{color:var(--gold)}
+.brk h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.01em}
+.brk p{color:#3b4b4a}
+.brk ul{margin:18px 0 0;padding:0;list-style:none}
+.brk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--line)}
+.brk li:before{content:"";position:absolute;left:0;top:15px;width:12px;height:8px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.cta.dk{background:var(--ink);color:var(--paper);margin-top:28px}
+.cta.dk:hover{background:var(--ink2)}
+@media (max-width:760px){.brk-in{grid-template-columns:1fr}}
 footer{margin-top:auto;border-top:1px solid var(--line);padding:24px 0 32px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (max-width:760px){.pillars{grid-template-columns:1fr}.hero .bars{display:none}}
@@ -70,8 +81,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <h1>Longevity, graded by <em>the evidence.</em></h1>
     <p class="lede">A structured course and certification in longevity science. Short, focused lessons on how we age and what helps, with every claim rated by how strong the evidence really is.</p>
     <p class="founder">Founded by Robert Lufkin, MD</p>
-    <form class="wl" action="https://robertlufkinmd.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
-      <p class="wl-head">Join the waitlist to hear when enrollment opens.</p>
+    <form class="wl" id="waitlist" action="https://robertlufkinmd.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+      <p class="wl-head">Join the waitlist for enrollment news and the latest longevity breakthroughs.</p>
       <input type="hidden" name="source" value="embed">
       <input type="hidden" name="first_referrer" value="longevityevidenceacademy.com">
       <label class="sr" for="wl-email">Email address</label>
@@ -84,6 +95,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<section class="brk" aria-labelledby="brk-h">
+  <div class="wrap brk-in">
+    <div>
+      <p class="eyebrow dk">Breakthrough briefings</p>
+      <h2 id="brk-h">The latest longevity breakthroughs, as they happen.</h2>
+    </div>
+    <div>
+      <p>Subscribe for new research the moment it matters: major studies on aging, metabolism, cancer, and longevity medicines, explained in plain language and graded by the strength of the evidence. Know what is real and what is hype, before the headlines catch up.</p>
+      <ul>
+        <li>New studies explained as they are published</li>
+        <li>An evidence grade on every claim</li>
+        <li>First access when academy enrollment opens</li>
+      </ul>
+      <a class="cta dk" href="#waitlist">Subscribe <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
 <div class="wrap">
 <section class="pillars" aria-label="What the academy offers">
   <div class="pillar"><span class="n">01</span><h2>Learn</h2><p>Modules on the biology of aging, metabolic health, exercise, sleep and the brain, disease prevention, and longevity medicines.</p></div>
