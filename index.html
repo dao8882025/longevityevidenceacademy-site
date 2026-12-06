@@ -33,6 +33,20 @@ h1 em{font-style:italic;color:var(--gold-l)}
 .pillar .n{font-family:'Fraunces',serif;font-size:14px;color:var(--gold);font-weight:600}
 .pillar h2{font-family:'Fraunces',serif;font-weight:600;font-size:24px;margin:6px 0 10px}
 .pillar p{color:var(--muted);font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wl{margin-top:36px;max-width:560px}
+.wl-row{display:flex;gap:10px}
+.wl-row input{flex:1;min-width:0;font:inherit;font-size:16px;padding:14px 16px;border-radius:4px;border:1px solid #3d5857;background:#0f2122;color:var(--paper)}
+.wl-row input::placeholder{color:#8fa39e}
+.wl-row input:focus-visible,.wl-row button:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+.wl-row button{font:inherit;font-weight:600;font-size:15px;padding:14px 22px;border:0;border-radius:4px;background:var(--gold-l);color:var(--ink);cursor:pointer;white-space:nowrap}
+.wl-row button:hover{background:#dcbd80}
+.wl-int{border:0;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#c4d0cb}
+.wl-int legend{font-size:13px;color:#93a6a0;margin-bottom:8px}
+.wl-int label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.wl-int input{accent-color:var(--gold-l);width:16px;height:16px}
+.wl-msg{min-height:1.4em;margin-top:12px;font-size:14px;color:var(--gold-l)}
+@media (max-width:480px){.wl-row{flex-direction:column}}
 footer{margin-top:auto;border-top:1px solid var(--line);padding:24px 0 32px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (max-width:760px){.pillars{grid-template-columns:1fr}.hero .bars{display:none}}
@@ -54,8 +68,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <h1>Longevity, graded by <em>the evidence.</em></h1>
     <p class="lede">A structured course and certification in longevity science. Short, focused lessons on how we age and what helps, with every claim rated by how strong the evidence really is.</p>
     <p class="founder">Founded by Robert Lufkin, MD</p>
-    <a class="cta" href="https://robertlufkinmd.substack.com/subscribe">Get launch updates <span aria-hidden="true">→</span></a>
-    <span class="note">Updates are sent through the Robert Lufkin MD newsletter.</span>
+    <form class="wl" id="waitlist" name="waitlist" method="POST" action="#" novalidate>
+      <label class="sr" for="wl-email">Email address</label>
+      <div class="wl-row">
+        <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="Your email address">
+        <button type="submit">Join the waitlist</button>
+      </div>
+      <fieldset class="wl-int">
+        <legend>I'm most interested in (optional)</legend>
+        <label><input type="checkbox" name="interest" value="modules"> Individual modules</label>
+        <label><input type="checkbox" name="interest" value="certificate"> Full certificate</label>
+        <label><input type="checkbox" name="interest" value="coach"> Coaching credential</label>
+        <label><input type="checkbox" name="interest" value="clinician"> Clinician credential</label>
+      </fieldset>
+      <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+      <span class="note">Join to hear when enrollment opens. We will only email you about the academy.</span>
+    </form>
   </div>
 </section>
 
@@ -72,5 +100,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <span>© 2026 Longevity Evidence Academy</span>
   <span>Educational content only. Not medical advice.</span>
 </div></footer>
+<script>
+document.getElementById('waitlist').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,m=document.getElementById('wl-msg'),em=f.email.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Please enter a valid email address.';f.email.focus();return;}
+  m.textContent='Thanks. You\u2019re on the list, and we\u2019ll email you when enrollment opens.';f.reset();
+});
+</script>
 </body>
 </html>
