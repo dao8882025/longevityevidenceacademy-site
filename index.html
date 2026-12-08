@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Longevity Evidence Academy — Coming Soon</title>
-<meta name="description" content="A structured course and certification in longevity science, with every claim rated by the strength of its evidence. Founded by Robert Lufkin, MD.">
+<meta name="description" content="A structured course in longevity science that ends in a certificate, with every claim rated by the strength of its evidence. Founded by Robert Lufkin, MD.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142a2b'/%3E%3Crect x='7' y='18' width='4' height='7' fill='%23c9a86a'/%3E%3Crect x='14' y='12' width='4' height='13' fill='%23c9a86a'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%23c9a86a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -79,18 +79,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <p class="eyebrow">Coming soon</p>
     <h1>Longevity, graded by <em>the evidence.</em></h1>
-    <p class="lede">A structured course and certification in longevity science from the experts. Short, focused lessons on how we age and what helps, with every claim rated by how strong the evidence really is.</p>
+    <p class="lede">A structured course and certificate in longevity science from the experts. Short, focused lessons on how we age and what helps, with every claim rated by how strong the evidence really is.</p>
     <p class="founder">Founded by Robert Lufkin, MD</p>
-    <form class="wl" id="waitlist" action="https://robertlufkinmd.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+    <form class="wl" id="waitlist" novalidate>
       <p class="wl-head">Join the waitlist for enrollment news and the latest longevity breakthroughs.</p>
-      <input type="hidden" name="source" value="embed">
-      <input type="hidden" name="first_referrer" value="longevityevidenceacademy.com">
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="sr" for="wl-email">Email address</label>
       <div class="wl-row">
         <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="Your email address">
         <button type="submit">Join the waitlist</button>
       </div>
-      <span class="note">You'll get a Substack confirmation. Academy updates come through the Robert Lufkin MD newsletter. By joining you agree to Substack's <a href="https://substack.com/tos" target="_blank" rel="noopener">Terms</a> and <a href="https://substack.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+      <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+      <span class="note">We'll email you enrollment news and new longevity research. We never share your email, and you can unsubscribe anytime.</span>
     </form>
   </div>
 </section>
@@ -116,7 +116,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="pillars" aria-label="What the academy offers">
   <div class="pillar"><span class="n">01</span><h2>Learn</h2><p>Modules on the biology of aging, metabolic health, exercise, sleep and the brain, disease prevention, and longevity medicines.</p></div>
   <div class="pillar"><span class="n">02</span><h2>Judge</h2><p>A clear method for weighing any longevity claim, from a headline study to a new supplement.</p></div>
-  <div class="pillar"><span class="n">03</span><h2>Certify</h2><p>Certificates for each completed module and for the full program in longevity science.</p></div>
+  <div class="pillar"><span class="n">03</span><h2>Earn a certificate</h2><p>Certificates for each completed module and for the full program in longevity science.</p></div>
 </section>
 </div>
 </main>
@@ -125,5 +125,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <span>© 2026 Longevity Evidence Academy</span>
   <span>Educational content only. Not medical advice.</span>
 </div></footer>
+<script>
+(function(){
+  var API='https://lea-waitlist.pplx.app/port/5000/api/subscribe';
+  var f=document.getElementById('waitlist'),m=document.getElementById('wl-msg'),b=f.querySelector('button');
+  var src=(new URLSearchParams(location.search).get('src')||new URLSearchParams(location.search).get('utm_source')||'site');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=f.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.textContent='Please enter a valid email address.';f.email.focus();return;}
+    b.disabled=true;b.textContent='Joining…';m.textContent='';
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,src:src,website:f.website.value})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(x.ok){f.querySelector('.wl-row').style.display='none';m.textContent="You're on the list. We'll email you when enrollment opens.";}
+        else{m.textContent=(x.d&&x.d.error)||'Something went wrong. Please try again.';b.disabled=false;b.textContent='Join the waitlist';}
+      })
+      .catch(function(){m.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Join the waitlist';});
+  });
+})();
+</script>
 </body>
 </html>
